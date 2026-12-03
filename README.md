@@ -119,7 +119,7 @@ Un mécanisme de stockage temporaire (*offline buffering*) est prévu pour conse
 
 ### 4.3 Fréquence de mise à jour et consommation énergétique
 
-L'objectif du projet est d'actualiser la position GPS de l'ambulance toutes les **30 secondes** afin de permettre son suivi régulier par la plateforme.
+L'objectif du projet est d'actualiser la position GPS de l'ambulance toutes les **10 secondes** afin de permettre son suivi régulier par la plateforme.
 
 Cette fréquence implique toutefois des activations GPS et des transmissions régulières, ce qui peut augmenter la consommation énergétique du boîtier.
 
