@@ -126,5 +126,6 @@ Une optimisation possible consiste à adapter la fréquence des mises à jour se
 - **Ambulance à l'arrêt :** réduction de la fréquence des mises à jour.
 
 Cette adaptation constitue une piste d'optimisation à valider, sans modifier l'objectif initial de mise à jour toutes les 30 secondes.
-<img width="1585" height="957" alt="image" src="https://github.com/user-attachments/assets/580c9765-5e00-424c-a871-c1568b55aeec" />
+<img width="1415" height="957" alt="image" src="https://github.com/user-attachments/assets/d0b08b57-f583-40dd-a798-75c7cb87320f" />
+
 
