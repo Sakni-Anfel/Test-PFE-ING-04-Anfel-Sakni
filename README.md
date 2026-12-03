@@ -10,10 +10,12 @@ Elle repose sur un ESP32, un accéléromètre basse consommation, un modèle d'I
 ### 1.1 Composants matériels
 
 | Composant | Justifications | Bénéfices |
-|---|---|---|
+| --- | --- | --- |
 | **MCU : ESP32** | 520 Ko SRAM, 2 cœurs, FreeRTOS, flash pour modèle et file d'alertes, Deep Sleep ~10 µA | IA embarquée sans bloquer l'envoi, zéro perte, OTA, bonne autonomie |
 | **Accéléromètre 3 axes basse consommation (ex. LIS2DW12)** | Quelques µA, détection de chute libre en matériel, interruption vers l'ESP32, FIFO | Le MCU dort jusqu'à l'événement, fenêtre de mesure pour l'IA |
 | **GPS** | Activé seulement pendant l'alerte, repli sur la dernière position | Faible consommation, alerte jamais bloquée |
+| **Modem LTE Cat-1bis (ex. A7670E, B20)** | Réseau 4G existant, éteint hors événement | Couverture sûre, envoi rapide |
+| **Buzzer + vibreur** | Actifs pendant l'annulation et si l'alerte n'est pas livrée | Retour au patient, attire l'aide |
 
 ### 1.2 Connectivité et communications
 
