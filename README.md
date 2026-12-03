@@ -1,5 +1,5 @@
 # Test-PFE-ING-04-Anfel-Sakni
-# TEST-ING-04 — Conception d'une montre d'alerte connectée
+# Conception d'une montre d'alerte connectée
 
 ## 1. Présentation du système
 
@@ -96,4 +96,35 @@ Avec 400 mAh utiles et une consommation estimée de 116 mAh par mois :
 Le heartbeat domine la consommation : avec un heartbeat toutes les heures, l'autonomie tombe à environ **3 semaines**.
 
 L'intervalle est donc un compromis entre la détection rapide d'une montre hors ligne et l'autonomie de la batterie.
+## 4. Boîtier intelligent embarqué dans l'ambulance
+
+Chaque ambulance est équipée d'un boîtier de capteurs connecté à la plateforme de supervision AmbuLink. Ce boîtier permet de surveiller la position et certaines conditions de fonctionnement de l'ambulance ainsi que de ses équipements médicaux.
+
+### 4.1 Données collectées
+
+| Donnée | Fonction |
+|---|---|
+| **Position GPS** | Localisation et suivi des déplacements de l'ambulance |
+| **Niveau de carburant** | Surveillance du carburant disponible |
+| **Température de la cabine** | Surveillance des conditions thermiques à l'intérieur du véhicule |
+| **Température des équipements** | Surveillance des conditions thermiques des équipements médicaux |
+
+### 4.2 Communication et transmission des données
+
+Le boîtier transmet les données collectées à la plateforme de supervision à travers une connectivité **4G ou LoRa**, avec **MQTT** pour l'échange des messages.
+
+Un mécanisme de stockage temporaire (*offline buffering*) est prévu pour conserver les données lorsque la connexion réseau est indisponible. Dès le rétablissement de la connexion, les données en attente sont transmises à la plateforme afin de limiter les pertes d'informations.
+
+### 4.3 Fréquence de mise à jour et consommation énergétique
+
+L'objectif du projet est d'actualiser la position GPS de l'ambulance toutes les **30 secondes** afin de permettre son suivi régulier par la plateforme.
+
+Cette fréquence implique toutefois des activations GPS et des transmissions régulières, ce qui peut augmenter la consommation énergétique du boîtier.
+
+Une optimisation possible consiste à adapter la fréquence des mises à jour selon l'état du véhicule :
+- **Ambulance en déplacement :** mise à jour régulière de la position.
+- **Ambulance à l'arrêt :** réduction de la fréquence des mises à jour.
+
+Cette adaptation constitue une piste d'optimisation à valider, sans modifier l'objectif initial de mise à jour toutes les 30 secondes.
+<img width="1585" height="957" alt="image" src="https://github.com/user-attachments/assets/580c9765-5e00-424c-a871-c1568b55aeec" />
 
