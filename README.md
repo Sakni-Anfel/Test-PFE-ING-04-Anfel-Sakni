@@ -97,6 +97,3 @@ Le heartbeat domine la consommation : avec un heartbeat toutes les heures, l'aut
 
 L'intervalle est donc un compromis entre la détection rapide d'une montre hors ligne et l'autonomie de la batterie.
 
----
-
-*Remarque : ce document présente une conception proposée et des estimations théoriques. Les performances et l'autonomie devront être validées par des essais sur le matériel réel.*
